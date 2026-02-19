@@ -1,0 +1,189 @@
+{
+  "kind": "build_request",
+  "title": "Remove duplicate Bismillah, enforce mandatory GPS, add Google Maps navigation, implement multi-language support, and make notifications mandatory",
+  "projectName": "HIDAYAH",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-34",
+      "text": "Remove one duplicate instance of بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ (Bismillah ar-Rahman ar-Raheem) from the application, keeping only a single prominent display at the top of the home page with beautiful Arabic calligraphy styling, large font size, centered alignment, and green or gold color from the Islamic theme",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "remove one (بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ) and why did you mentioned that 2 times make it one"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only one instance of Bismillah appears in the entire application",
+        "Bismillah is displayed at the top of the home page",
+        "Styling uses Arabic calligraphy font, large size, centered alignment, and green or gold color",
+        "No duplicate Bismillah appears on admin dashboard or other views"
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "text": "Remove all manual latitude/longitude input fields and fallback UI for regular users in the frontend, making GPS location permission mandatory for using the app",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8",
+          "msg-10"
+        ],
+        "quotes": [
+          "remove the latitude and longitute because take the permission from the user and use the gps for that",
+          "if permission deny by user dont show him any masjid make it mandory gps"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All manual coordinate input fields are removed from user-facing views",
+        "No fallback UI for manual location entry exists for regular users",
+        "GPS permission is requested automatically on app load",
+        "User cannot proceed without granting GPS permission"
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "text": "Display an error message and show NO mosques when users deny GPS location permission, requiring them to enable location access in browser settings to use the app",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-10"
+        ],
+        "quotes": [
+          "if permission deny by user dont show him any masjid make it mandory gps"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When GPS permission is denied, mosque list shows zero mosques",
+        "Clear error message explains that GPS permission is mandatory",
+        "Error message includes instructions to enable location access in browser settings",
+        "No mosque data or prayer times are displayed without GPS permission"
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "text": "Preserve coordinate input fields in the super-admin interface for adding new mosques, allowing super-admin to manually enter latitude and longitude when creating mosque records",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-8"
+        ],
+        "quotes": [
+          "2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Super-admin panel retains latitude/longitude input fields when adding mosques",
+        "Super-admin can manually enter coordinates for new mosque locations",
+        "Regular users do not see or have access to coordinate input fields"
+      ]
+    },
+    {
+      "id": "REQ-38",
+      "text": "Add a 'Get Directions' button for each mosque in the mosque list that opens the mosque's location in Google Maps for turn-by-turn navigation, using the mosque's stored coordinates to generate the Google Maps URL",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-12",
+          "msg-14"
+        ],
+        "quotes": [
+          "use the google maps for the navigation for the location of the masjid because it is not working",
+          "get directions button is to placed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each mosque in the list displays a 'Get Directions' button",
+        "Clicking the button opens Google Maps with the mosque's coordinates",
+        "On mobile devices, the button opens the native Google Maps app if installed",
+        "On desktop, the button opens Google Maps web interface",
+        "The mosque's exact latitude and longitude are passed to Google Maps"
+      ]
+    },
+    {
+      "id": "REQ-39",
+      "text": "Implement multi-language support with a language selector on the home page allowing users to switch between English, Urdu (اردو), and Telugu (తెలుగు), translating all user-facing UI strings and labels throughout the application",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-14"
+        ],
+        "quotes": [
+          "i told you to choose the differnt languages for these app like urdu and telugu and english at the home page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Language selector is prominently displayed on the home page",
+        "Three languages are available: English, Urdu (اردو), and Telugu (తెలుగు)",
+        "All UI strings, labels, buttons, and messages are translated in selected language",
+        "Prayer names (Fajr, Dhuhr, Asr, Maghrib, Isha) are displayed in selected language",
+        "User's language preference is stored in localStorage and persists across sessions",
+        "Urdu text displays correctly with appropriate RTL layout support"
+      ]
+    },
+    {
+      "id": "REQ-40",
+      "text": "Make push notifications mandatory and non-optional by removing the enable/disable toggle from settings, ensuring notifications are always active and automatically scheduled 10 minutes before each prayer time for the selected mosque",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-14"
+        ],
+        "quotes": [
+          "push notification is mandatory make it eco friendly"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Push notification toggle is removed from settings component",
+        "Notifications are automatically requested and enabled on app load",
+        "Notifications are scheduled 10 minutes before each prayer for selected mosque",
+        "Users cannot disable notifications through the UI",
+        "Clear messaging explains that notifications are mandatory for the app"
+      ]
+    },
+    {
+      "id": "REQ-41",
+      "text": "Optimize push notification scheduling to be eco-friendly and battery-efficient by minimizing background processes, using efficient timer management, and consolidating notification scheduling operations",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-14"
+        ],
+        "quotes": [
+          "push notification is mandatory make it eco friendly"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Notification scheduler uses efficient setTimeout/setInterval patterns",
+        "Unnecessary re-renders and re-scheduling are prevented",
+        "Notification timeouts are properly cleaned up when component unmounts",
+        "Notification scheduling logic runs only when necessary (mosque changes, prayer times update)",
+        "Memory leaks from notification timers are prevented"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or any files in frontend/src/components/ui",
+    "Preserve all backend Motoko logic in the single main actor file (backend/main.mo)",
+    "Browser-based push notifications have limited support on iOS/iPadOS Safari; full iOS support requires native mobile app which this platform cannot generate",
+    "Google Maps integration must use URL links that open in Google Maps app/web, not embedded maps requiring API keys",
+    "All translations must be implemented using a frontend internationalization approach without routing through the backend"
+  ],
+  "nonGoals": [
+    "Creating a native mobile app for iOS/iPadOS push notification support",
+    "Embedding interactive Google Maps with API key integration",
+    "Modifying backend data models or Mosque structure",
+    "Adding languages beyond English, Urdu, and Telugu",
+    "Implementing user-configurable notification timing options",
+    "Adding ability for users to disable mandatory notifications"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

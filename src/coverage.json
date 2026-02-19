@@ -1,0 +1,153 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-19T19:05:33.413Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 8,
+    "implemented": 7,
+    "items": [
+      {
+        "id": "REQ-34",
+        "summary": "Remove one duplicate instance of بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ (Bismillah ar-Rahman ar-Raheem) from the application, keeping only a single prominent display at the top of the home page with beautiful Arabic calligraphy styling, large font size, centered alignment, and green or gold color from the Islamic theme",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/BismillahHeader.tsx",
+          "frontend/src/App.tsx",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/BismillahHeader.tsx",
+          "frontend/src/App.tsx",
+          "frontend/index.html"
+        ]
+      },
+      {
+        "id": "REQ-35",
+        "summary": "Remove all manual latitude/longitude input fields and fallback UI for regular users in the frontend, making GPS location permission mandatory for using the app",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/MosqueList.tsx",
+          "frontend/src/hooks/useGeolocation.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/MosqueList.tsx"
+        ]
+      },
+      {
+        "id": "REQ-36",
+        "summary": "Display an error message and show NO mosques when users deny GPS location permission, requiring them to enable location access in browser settings to use the app",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/MosqueList.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/MosqueList.tsx"
+        ]
+      },
+      {
+        "id": "REQ-37",
+        "summary": "Preserve coordinate input fields in the super-admin interface for adding new mosques, allowing super-admin to manually enter latitude and longitude when creating mosque records",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/components/SuperAdminPanel.tsx"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-38",
+        "summary": "Add a 'Get Directions' button for each mosque in the mosque list that opens the mosque's location in Google Maps for turn-by-turn navigation, using the mosque's stored coordinates to generate the Google Maps URL",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/MosqueList.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/MosqueList.tsx"
+        ]
+      },
+      {
+        "id": "REQ-39",
+        "summary": "Implement multi-language support with a language selector on the home page allowing users to switch between English, Urdu (اردو), and Telugu (తెలుగు), translating all user-facing UI strings and labels throughout the application",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/contexts/LanguageContext.tsx",
+          "frontend/src/translations/translations.ts",
+          "frontend/src/components/LanguageSelector.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/PrayerTimesDisplay.tsx",
+          "frontend/src/components/MosqueList.tsx",
+          "frontend/src/components/Settings.tsx",
+          "frontend/src/components/MosqueInfo.tsx",
+          "frontend/src/components/LoginButton.tsx",
+          "frontend/index.html",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/contexts/LanguageContext.tsx",
+          "frontend/src/translations/translations.ts",
+          "frontend/src/components/LanguageSelector.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/PrayerTimesDisplay.tsx",
+          "frontend/src/components/MosqueList.tsx",
+          "frontend/src/components/Settings.tsx",
+          "frontend/src/components/MosqueInfo.tsx",
+          "frontend/src/components/LoginButton.tsx",
+          "frontend/index.html",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-40",
+        "summary": "Make push notifications mandatory and non-optional by removing the enable/disable toggle from settings, ensuring notifications are always active and automatically scheduled 10 minutes before each prayer time for the selected mosque",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Settings.tsx",
+          "frontend/src/hooks/useNotificationScheduler.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Settings.tsx",
+          "frontend/src/hooks/useNotificationScheduler.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-41",
+        "summary": "Optimize push notification scheduling to be eco-friendly and battery-efficient by minimizing background processes, using efficient timer management, and consolidating notification scheduling operations",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useNotificationScheduler.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useNotificationScheduler.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BismillahHeader.tsx",
+    "frontend/src/components/LanguageSelector.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/MosqueInfo.tsx",
+    "frontend/src/components/MosqueList.tsx",
+    "frontend/src/components/PrayerTimesDisplay.tsx",
+    "frontend/src/components/Settings.tsx",
+    "frontend/src/contexts/LanguageContext.tsx",
+    "frontend/src/hooks/useNotificationScheduler.ts",
+    "frontend/src/index.css",
+    "frontend/src/translations/translations.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

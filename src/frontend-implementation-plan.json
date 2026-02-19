@@ -1,0 +1,222 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Remove duplicate Bismillah, enforce mandatory GPS, add Google Maps navigation, implement multi-language support, and make notifications mandatory",
+  "requirements": [
+    {
+      "id": "REQ-34",
+      "summary": "Remove duplicate Bismillah and keep only one prominent instance at the top of the home page with beautiful Arabic calligraphy styling",
+      "acceptanceCriteria": [
+        "Only one instance of Bismillah appears in the entire application",
+        "Bismillah is displayed at the top of the home page",
+        "Styling uses Arabic calligraphy font, large size, centered alignment, and green or gold color",
+        "No duplicate Bismillah appears on admin dashboard or other views"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BismillahHeader.tsx",
+          "operation": "modify",
+          "description": "Update BismillahHeader component to display only the Arabic Bismillah (بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ) with beautiful Arabic calligraphy font (e.g., 'Amiri', 'Scheherazade New', or 'Noto Naskh Arabic'), large font size (text-4xl or text-5xl), centered alignment, and green (emerald-600) or gold color. Remove the English translation. Ensure the component is wrapped in a visually prominent container with appropriate padding and margin."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Review the App.tsx file to ensure BismillahHeader appears only once at the top of the application (before the router outlet). Remove any duplicate instances of Bismillah or BismillahHeader from other locations in the component tree. Verify that admin and imam routes do not render additional Bismillah text."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add Google Fonts link for Arabic calligraphy font (e.g., Amiri, Scheherazade New, or Noto Naskh Arabic) in the <head> section to support beautiful Bismillah styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "summary": "Remove all manual latitude/longitude input fields and fallback UI for regular users, making GPS location permission mandatory",
+      "acceptanceCriteria": [
+        "All manual coordinate input fields are removed from user-facing views",
+        "No fallback UI for manual location entry exists for regular users",
+        "GPS permission is requested automatically on app load",
+        "User cannot proceed without granting GPS permission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MosqueList.tsx",
+          "operation": "modify",
+          "description": "Remove any manual latitude/longitude input fields or fallback UI for entering coordinates manually. Ensure the component relies exclusively on the useGeolocation hook for obtaining user location. Remove any conditional rendering that shows manual input forms when geolocation fails. Request GPS permission automatically when the component mounts and ensure no mosque data is displayed without valid GPS coordinates."
+        },
+        {
+          "path": "frontend/src/hooks/useGeolocation.ts",
+          "operation": "modify",
+          "description": "Modify the useGeolocation hook to automatically request GPS permission when the hook is initialized. Remove any lazy permission request logic. Ensure the hook clearly distinguishes between permission-denied and other error states so that consuming components can handle mandatory GPS requirements appropriately."
+        }
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "summary": "Display error message and show NO mosques when users deny GPS permission, requiring location access to use the app",
+      "acceptanceCriteria": [
+        "When GPS permission is denied, mosque list shows zero mosques",
+        "Clear error message explains that GPS permission is mandatory",
+        "Error message includes instructions to enable location access in browser settings",
+        "No mosque data or prayer times are displayed without GPS permission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MosqueList.tsx",
+          "operation": "modify",
+          "description": "Add conditional rendering to display a prominent error message when GPS permission is denied (check permissionStatus from useGeolocation). The error message should explain that GPS permission is mandatory for using the app and provide instructions for enabling location access in browser settings. When permission is denied, render an empty mosque list (zero mosques) and hide all mosque-related UI including the search/filter and prayer times. Use an Alert or Card component to display the error prominently."
+        }
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "summary": "Preserve coordinate input fields in the super-admin interface for adding new mosques",
+      "acceptanceCriteria": [
+        "Super-admin panel retains latitude/longitude input fields when adding mosques",
+        "Super-admin can manually enter coordinates for new mosque locations",
+        "Regular users do not see or have access to coordinate input fields"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SuperAdminPanel.tsx",
+          "operation": "modify",
+          "description": "Ensure the super admin add mosque form retains manual latitude and longitude input fields. These fields should remain functional and allow the super admin to enter precise coordinates when creating new mosque records. Verify that these fields are only accessible within the SuperAdminPanel component and not exposed to regular users through the main mosque browsing interface."
+        }
+      ]
+    },
+    {
+      "id": "REQ-38",
+      "summary": "Add 'Get Directions' button for each mosque that opens Google Maps with the mosque's coordinates for navigation",
+      "acceptanceCriteria": [
+        "Each mosque in the list displays a 'Get Directions' button",
+        "Clicking the button opens Google Maps with the mosque's coordinates",
+        "On mobile devices, the button opens the native Google Maps app if installed",
+        "On desktop, the button opens Google Maps web interface",
+        "The mosque's exact latitude and longitude are passed to Google Maps"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MosqueList.tsx",
+          "operation": "modify",
+          "description": "Add a 'Get Directions' button to each mosque card in the list. When clicked, the button should open Google Maps using a URL in the format: https://www.google.com/maps/dir/?api=1&destination=<latitude>,<longitude> where latitude and longitude are the mosque's stored coordinates. Use window.open or an anchor tag with target='_blank' to open in a new tab/window. On mobile devices, this URL will automatically open the native Google Maps app if installed. Include an icon (e.g., MapPin or Navigation from lucide-react) and accessible label for the button."
+        }
+      ]
+    },
+    {
+      "id": "REQ-39",
+      "summary": "Implement multi-language support with English, Urdu (اردو), and Telugu (తెలుగు) allowing users to switch languages from the home page",
+      "acceptanceCriteria": [
+        "Language selector is prominently displayed on the home page",
+        "Three languages are available: English, Urdu (اردو), and Telugu (తెలుగు)",
+        "All UI strings, labels, buttons, and messages are translated in selected language",
+        "Prayer names (Fajr, Dhuhr, Asr, Maghrib, Isha) are displayed in selected language",
+        "User's language preference is stored in localStorage and persists across sessions",
+        "Urdu text displays correctly with appropriate RTL layout support"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/contexts/LanguageContext.tsx",
+          "operation": "create",
+          "description": "Create a LanguageContext and LanguageProvider that manages the current language state ('en', 'ur', or 'te') with localStorage persistence. Export a useLanguage hook that returns the current language and a function to change it. Initialize the language from localStorage or default to 'en'. When the language changes, update localStorage and trigger a re-render of consuming components."
+        },
+        {
+          "path": "frontend/src/translations/translations.ts",
+          "operation": "create",
+          "description": "Create a translations object containing all UI strings for English, Urdu (اردو), and Telugu (తెలుగు). Include translations for: navigation items (Home, Settings, Imam, Super Admin), prayer names (Fajr, Dhuhr, Asr, Maghrib, Isha), button labels (Get Directions, Add to Favorites, Login, Logout, Save, Submit), error messages (GPS permission denied, no mosques found), settings labels (Enable Notifications, 12/24 Hour Format), and all other user-facing text throughout the application. Export a function getTranslation(key, language) that returns the translated string."
+        },
+        {
+          "path": "frontend/src/components/LanguageSelector.tsx",
+          "operation": "create",
+          "description": "Create a LanguageSelector component that displays three buttons or a dropdown menu with options for English, اردو (Urdu), and తెలుగు (Telugu). Use the useLanguage hook to get the current language and change function. When a language is selected, call the change function to update the context and localStorage. Style the selector prominently and place it in a visible location on the home page (could be in the navigation header or near the Bismillah)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap the entire application with LanguageProvider (imported from LanguageContext) so all components can access the language context. Add the LanguageSelector component to the navigation header or home page area so it's prominently displayed and accessible from the main view."
+        },
+        {
+          "path": "frontend/src/components/PrayerTimesDisplay.tsx",
+          "operation": "modify",
+          "description": "Update PrayerTimesDisplay to use the useLanguage hook and translate all prayer names (Fajr, Dhuhr, Asr, Maghrib, Isha) and UI labels using the translations object. Ensure translated text displays correctly and prayer time icons remain aligned with translated names."
+        },
+        {
+          "path": "frontend/src/components/MosqueList.tsx",
+          "operation": "modify",
+          "description": "Update MosqueList to use the useLanguage hook and translate all UI strings including 'Get Directions' button, 'Add to Favorites' button, error messages, loading states, and any other user-facing text using the translations object."
+        },
+        {
+          "path": "frontend/src/components/Settings.tsx",
+          "operation": "modify",
+          "description": "Update Settings to use the useLanguage hook and translate all labels, headings, and descriptions (e.g., 'Settings', 'Enable Notifications', '12/24 Hour Format') using the translations object."
+        },
+        {
+          "path": "frontend/src/components/MosqueInfo.tsx",
+          "operation": "modify",
+          "description": "Update MosqueInfo to use the useLanguage hook and translate all labels and headings (e.g., 'Mosque Information', 'Address', 'Announcements') using the translations object."
+        },
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "modify",
+          "description": "Update LoginButton to use the useLanguage hook and translate button text ('Login', 'Logout', 'Logging in...') using the translations object."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add the dir attribute to the <html> tag and set it dynamically based on the selected language (dir='rtl' for Urdu, dir='ltr' for English and Telugu). This may require adding a small script or updating the root element dynamically when language changes. Also ensure appropriate font support for Urdu and Telugu scripts by including Google Fonts links for Noto Nastaliq Urdu (for Urdu) and Noto Sans Telugu (for Telugu) in the <head> section."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add CSS rules to support RTL layout for Urdu language. Include conditional styles that apply when html[dir='rtl'] is active, adjusting text alignment, padding, margins, and flex/grid directions as needed. Ensure Urdu and Telugu fonts (Noto Nastaliq Urdu, Noto Sans Telugu) are included in the font-family stack for appropriate text elements."
+        }
+      ]
+    },
+    {
+      "id": "REQ-40",
+      "summary": "Make push notifications mandatory by removing the enable/disable toggle and ensuring notifications are always active",
+      "acceptanceCriteria": [
+        "Push notification toggle is removed from settings component",
+        "Notifications are automatically requested and enabled on app load",
+        "Notifications are scheduled 10 minutes before each prayer for selected mosque",
+        "Users cannot disable notifications through the UI",
+        "Clear messaging explains that notifications are mandatory for the app"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Settings.tsx",
+          "operation": "modify",
+          "description": "Remove the push notification enable/disable toggle from the Settings component. Add a static informational message explaining that push notifications are mandatory for the app and cannot be disabled. Keep the 12/24 hour format toggle. Use an Alert or info box to clearly communicate the mandatory notification policy."
+        },
+        {
+          "path": "frontend/src/hooks/useNotificationScheduler.ts",
+          "operation": "modify",
+          "description": "Modify the useNotificationScheduler hook to automatically request notification permission when the hook initializes (on mount). Remove any conditional logic that checks user preferences or settings for enabling/disabling notifications. Ensure notifications are always scheduled 10 minutes before each prayer time for the selected mosque, and that notification timeouts are set up automatically without user intervention."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the useNotificationScheduler hook is called at the app root level (or within a component that's always mounted) so that notifications are initialized and scheduled automatically on app load. This ensures mandatory notifications are active regardless of which page the user is viewing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-41",
+      "summary": "Optimize push notification scheduling to be eco-friendly and battery-efficient",
+      "acceptanceCriteria": [
+        "Notification scheduler uses efficient setTimeout/setInterval patterns",
+        "Unnecessary re-renders and re-scheduling are prevented",
+        "Notification timeouts are properly cleaned up when component unmounts",
+        "Notification scheduling logic runs only when necessary (mosque changes, prayer times update)",
+        "Memory leaks from notification timers are prevented"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useNotificationScheduler.ts",
+          "operation": "modify",
+          "description": "Optimize the useNotificationScheduler hook for battery efficiency by: (1) Using useEffect with proper dependency arrays to prevent unnecessary re-scheduling; (2) Clearing all existing timeouts before scheduling new ones to prevent memory leaks; (3) Scheduling all prayer notifications in a single batch rather than individually; (4) Using setTimeout instead of setInterval for one-time notifications; (5) Implementing cleanup logic in the useEffect return function to clear all timeouts when the component unmounts or dependencies change; (6) Memoizing notification scheduling logic to avoid redundant calculations. Only re-schedule when the selected mosque or prayer times actually change."
+        }
+      ]
+    }
+  ]
+}

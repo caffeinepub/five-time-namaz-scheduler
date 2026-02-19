@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode - Islamic emerald and sky theme */
+    --background: oklch(98% 0.01 160);
+    --foreground: oklch(25% 0.02 160);
+    --card: oklch(100% 0 0);
+    --card-foreground: oklch(25% 0.02 160);
+    --popover: oklch(100% 0 0);
+    --popover-foreground: oklch(25% 0.02 160);
+    --primary: oklch(55% 0.15 165);
+    --primary-foreground: oklch(98% 0.01 165);
+    --secondary: oklch(92% 0.03 165);
+    --secondary-foreground: oklch(25% 0.02 165);
+    --muted: oklch(95% 0.02 165);
+    --muted-foreground: oklch(50% 0.02 165);
+    --accent: oklch(92% 0.03 200);
+    --accent-foreground: oklch(25% 0.02 200);
+    --destructive: oklch(55% 0.20 25);
+    --destructive-foreground: oklch(98% 0.01 25);
+    --border: oklch(88% 0.02 165);
+    --input: oklch(88% 0.02 165);
+    --ring: oklch(55% 0.15 165);
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark mode - Islamic emerald and sky theme */
+    --background: oklch(18% 0.03 165);
+    --foreground: oklch(95% 0.01 165);
+    --card: oklch(20% 0.03 165);
+    --card-foreground: oklch(95% 0.01 165);
+    --popover: oklch(20% 0.03 165);
+    --popover-foreground: oklch(95% 0.01 165);
+    --primary: oklch(65% 0.15 165);
+    --primary-foreground: oklch(18% 0.03 165);
+    --secondary: oklch(28% 0.03 165);
+    --secondary-foreground: oklch(95% 0.01 165);
+    --muted: oklch(28% 0.03 165);
+    --muted-foreground: oklch(65% 0.02 165);
+    --accent: oklch(28% 0.03 200);
+    --accent-foreground: oklch(95% 0.01 200);
+    --destructive: oklch(55% 0.20 25);
+    --destructive-foreground: oklch(98% 0.01 25);
+    --border: oklch(28% 0.03 165);
+    --input: oklch(28% 0.03 165);
+    --ring: oklch(65% 0.15 165);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  
+  /* RTL Support for Urdu */
+  html[dir="rtl"] {
+    direction: rtl;
+  }
+  
+  html[dir="rtl"] body {
+    font-family: 'Noto Nastaliq Urdu', 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  }
+  
+  html[lang="te"] body {
+    font-family: 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  }
+  
+  /* RTL adjustments */
+  html[dir="rtl"] .flex {
+    flex-direction: row-reverse;
+  }
+  
+  html[dir="rtl"] .text-left {
+    text-align: right;
+  }
+  
+  html[dir="rtl"] .text-right {
+    text-align: left;
+  }
+}

@@ -1,0 +1,487 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Multi-masjid Islamic prayer companion app (HIDAYAH) where users can view nearby mosques within 5km radius based on location, favorite up to 2 mosques, and see prayer timings set by individual mosque imams. Features super-admin approval for new mosques, independent imam authentication per mosque, automatic nearest mosque display, and Islamic UI with Bismillah (بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ) prominently displayed.",
+  "architectural_notes": [
+    "Backend must support real-time data synchronization for prayer time updates from admin to all users",
+    "Implement push notification scheduling system that dynamically adjusts based on imam-updated timings",
+    "Database schema must store: mosque info, imam details, daily prayer times, announcements, user notification preferences",
+    "Multi-mosque architecture: Each mosque is an independent entity with its own imam/admin, prayer timings, and announcements",
+    "Super-admin role for approving new mosques/imams before they can access the system",
+    "Location-based filtering: Calculate distance between user coordinates and mosque coordinates to show mosques within 5km radius",
+    "User favoriting system: Store up to 2 favorite mosque IDs per user (localStorage or future user accounts)",
+    "Coordinate-based nearest mosque algorithm: Sort mosques by distance from user location",
+    "Mandatory GPS location access: app requires location permission to display any mosques; users who deny permission see error message instead of mosque list",
+    "Google Maps integration: each mosque has a 'Get Directions' button that opens Google Maps with mosque coordinates for turn-by-turn navigation"
+  ],
+  "known_issues": [
+    "Browser-based push notifications have limited support on iOS/iPadOS Safari due to Apple platform restrictions; full iOS support requires native mobile app"
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-implement-automatic-user-location-detection-in-the-frontend-with-permission-handling-and-a-manual-fallback-input-for-latitude-longitude-and-city-name-to-drive-prayer-time-calculations",
+      "title": "Implement automatic user location detection in the frontend (with permission handling and a manual fallback input for latitude/longitude and city name) to drive prayer time calculations.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-support-multiple-prayer-calculation-algorithms-e-g-mwl-isna-umm-al-qura-and-an-adjustable-madhhab-setting-hanafi-shafi-affecting-asr-timing-with-these-options-selectable-in-the-ui-and-included-in-the-backend-calculation-request",
+      "title": "Support multiple prayer calculation algorithms (e.g., MWL, ISNA, Umm Al-Qura) and an adjustable madhhab setting (Hanafi/Shafi) affecting Asr timing, with these options selectable in the UI and included in the backend calculation request.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-automatically-apply-timezone-and-daylight-saving-handling-detect-the-user-s-timezone-in-the-frontend-and-ensure-calculated-times-are-displayed-and-labeled-consistently-provide-a-user-override-for-timezone-dst-behavior-if-auto-detection-is-incorrect",
+      "title": "Automatically apply timezone and daylight-saving handling: detect the user’s timezone in the frontend and ensure calculated times are displayed and labeled consistently; provide a user override for timezone/DST behavior if auto-detection is incorrect.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-clean-easy-to-read-daily-view-and-weekly-timetable-view-in-the-frontend-showing-start-and-end-times-for-each-prayer-with-a-current-next-prayer-highlight-and-clear-date-navigation",
+      "title": "Build a clean, easy-to-read Daily view and Weekly timetable view in the frontend, showing start and end times for each prayer, with a “current/next prayer” highlight and clear date navigation.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-in-app-real-time-alerts-and-personalized-reminders-for-each-prayer-including-an-audio-alarm-feature-that-can-play-an-adhan-sound-at-prayer-start-plus-configurable-pre-alert-intervals-include-a-snooze-option-for-each-prayer-alarm-while-the-app-is-open",
+      "title": "Implement in-app real-time alerts and personalized reminders for each prayer, including an audio alarm feature that can play an Adhan sound at prayer start, plus configurable pre-alert intervals; include a snooze option for each prayer alarm while the app is open.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-offline-functionality-after-initial-data-fetch-by-caching-the-computed-prayer-schedules-daily-weekly-and-user-settings-locally-when-offline-the-app-should-continue-to-display-the-last-cached-timetable-and-use-it-for-in-app-alerts",
+      "title": "Add offline functionality after initial data fetch by caching the computed prayer schedules (daily/weekly) and user settings locally; when offline, the app should continue to display the last cached timetable and use it for in-app alerts.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-qibla-direction-assistance-compute-qibla-bearing-from-the-user-s-coordinates-and-show-a-compass-ui-when-device-sensors-are-available-use-device-orientation-to-provide-a-live-directional-indicator-with-a-calibration-help-state-and-a-fallback-to-static-bearing-if-sensors-are-unavailable",
+      "title": "Provide Qibla direction assistance: compute Qibla bearing from the user’s coordinates and show a compass UI; when device sensors are available, use device orientation to provide a live directional indicator with a calibration/help state and a fallback to static bearing if sensors are unavailable.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-multi-language-support-english-urdu-hindi-arabic-for-all-user-facing-ui-strings-including-a-language-selector-and-rtl-layout-support-for-arabic-urdu-where-appropriate",
+      "title": "Implement multi-language support (English, Urdu, Hindi, Arabic) for all user-facing UI strings, including a language selector and RTL layout support for Arabic/Urdu where appropriate.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-expose-a-ui-friendly-structured-export-view-and-or-downloadable-json-of-the-computed-prayer-times-that-matches-the-backend-response-schema-suitable-for-embedding-or-consumption-by-other-clients",
+      "title": "Expose a UI-friendly structured “export” view (and/or downloadable JSON) of the computed prayer times that matches the backend response schema, suitable for embedding or consumption by other clients.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-visual-theme-colors-typography-spacing-and-component-styling-suitable-for-a-prayer-scheduler-and-enforce-it-consistently-across-daily-weekly-qibla-settings-and-export-views-avoid-blue-purple",
+      "title": "Define and apply a coherent visual theme (colors, typography, spacing, and component styling) suitable for a prayer scheduler, and enforce it consistently across Daily, Weekly, Qibla, Settings, and Export views (avoid blue/purple).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-static-assets-for-selectable-adhan-audio-and-reminder-tones-and-wire-them-into-the-reminder-alarm-settings-without-routing-audio-through-the-backend",
+      "title": "Add static assets for selectable Adhan audio and reminder tones, and wire them into the reminder/alarm settings without routing audio through the backend.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-admin-panel-ui-accessible-only-to-the-authenticated-imam-with-forms-to-update-daily-prayer-timings-fajr-dhuhr-asr-maghrib-isha-including-time-pickers-and-forms-to-update-mosque-information-name-address-announcements-and-imam-details-name-description",
+      "title": "Build an admin panel UI accessible only to the authenticated imam, with forms to update daily prayer timings (Fajr, Dhuhr, Asr, Maghrib, Isha) including time pickers, and forms to update mosque information (name, address, announcements) and imam details (name, description)",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-public-facing-view-that-displays-the-current-day-s-manually-set-prayer-timings-fajr-dhuhr-asr-maghrib-isha-fetched-from-the-backend-and-updates-in-real-time-when-the-imam-changes-them-by-polling-or-refetching-data",
+      "title": "Build a public-facing view that displays the current day's manually-set prayer timings (Fajr, Dhuhr, Asr, Maghrib, Isha) fetched from the backend, and updates in real-time when the imam changes them by polling or refetching data",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-mosque-name-address-announcements-and-imam-name-and-details-on-the-public-facing-view-fetched-from-the-backend-and-updated-when-the-imam-changes-them",
+      "title": "Display mosque name, address, announcements, and imam name and details on the public-facing view, fetched from the backend and updated when the imam changes them",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-automatic-push-notification-scheduling-in-the-frontend-that-sends-a-notification-10-minutes-before-each-prayer-time-using-the-browser-notification-api-or-service-workers-and-automatically-reschedules-notifications-when-the-imam-updates-prayer-timings",
+      "title": "Implement automatic push notification scheduling in the frontend that sends a notification 10 minutes before each prayer time using the browser Notification API or service workers, and automatically reschedules notifications when the imam updates prayer timings",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-user-settings-toggle-in-the-frontend-to-enable-or-disable-push-notifications-storing-the-preference-locally-and-respecting-it-when-scheduling-notifications",
+      "title": "Add a user settings toggle in the frontend to enable or disable push notifications, storing the preference locally and respecting it when scheduling notifications",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-user-settings-option-in-the-frontend-to-switch-between-12-hour-and-24-hour-time-format-storing-the-preference-locally-and-displaying-all-prayer-times-according-to-the-selected-format-throughout-the-app",
+      "title": "Add a user settings option in the frontend to switch between 12-hour and 24-hour time format, storing the preference locally and displaying all prayer times according to the selected format throughout the app",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-islamic-themed-visual-design-using-green-white-and-blue-as-primary-colors-throughout-the-app-with-appropriate-typography-spacing-and-component-styling-for-both-admin-panel-and-public-views",
+      "title": "Apply a cohesive Islamic-themed visual design using green, white, and blue as primary colors throughout the app, with appropriate typography, spacing, and component styling for both admin panel and public views",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-user-location-detection-in-the-frontend-request-browser-geolocation-permission-on-app-load-capture-user-s-latitude-and-longitude-if-granted-and-handle-permission-denial-gracefully-with-a-fallback-ui-message-store-the-detected-coordinates-in-react-state-for-use-in-mosque-filtering",
+      "title": "Implement user location detection in the frontend: request browser geolocation permission on app load, capture user's latitude and longitude if granted, and handle permission denial gracefully with a fallback UI message. Store the detected coordinates in React state for use in mosque filtering.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-mosque-list-view-in-the-frontend-that-fetches-nearby-mosques-using-the-user-s-coordinates-and-the-backend-getmosquesnearby-method-display-the-list-with-mosque-name-city-address-and-distance-automatically-select-and-display-the-first-nearest-mosque-s-prayer-times-by-default-allow-users-to-click-any-mosque-in-the-list-to-view-its-details",
+      "title": "Build a mosque list view in the frontend that fetches nearby mosques using the user's coordinates and the backend getMosquesNearby method. Display the list with mosque name, city, address, and distance. Automatically select and display the first (nearest) mosque's prayer times by default. Allow users to click any mosque in the list to view its details.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-user-favoriting-system-in-the-frontend-allow-users-to-favorite-up-to-2-mosques-store-favorite-mosque-ids-in-localstorage-and-display-favorited-mosques-at-the-top-of-the-mosque-list-with-a-visual-indicator-e-g-star-icon-prevent-users-from-favoriting-more-than-2-mosques-with-a-validation-message",
+      "title": "Implement user favoriting system in the frontend: allow users to favorite up to 2 mosques, store favorite mosque IDs in localStorage, and display favorited mosques at the top of the mosque list with a visual indicator (e.g., star icon). Prevent users from favoriting more than 2 mosques with a validation message.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-super-admin-interface-in-the-frontend-accessible-only-to-the-super-admin-principal-build-a-protected-route-with-forms-to-add-new-mosques-name-city-address-coordinates-assign-imam-principals-to-mosques-and-view-approve-pending-mosque-requests-use-internet-identity-for-super-admin-authentication-and-display-an-unauthorized-message-for-non-super-admin-users",
+      "title": "Create a super-admin interface in the frontend accessible only to the super-admin principal: build a protected route with forms to add new mosques (name, city, address, coordinates), assign imam principals to mosques, and view/approve pending mosque requests. Use Internet Identity for super-admin authentication and display an unauthorized message for non-super-admin users.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-existing-admin-panel-component-to-support-multi-mosque-architecture-after-imam-login-via-internet-identity-fetch-the-mosque-s-associated-with-the-imam-s-principal-display-a-mosque-selector-if-the-imam-manages-multiple-mosques-and-load-the-selected-mosque-s-data-prayer-times-info-announcements-into-the-admin-forms-ensure-imams-can-only-edit-their-assigned-mosque-s",
+      "title": "Update the existing admin panel component to support multi-mosque architecture: after imam login via Internet Identity, fetch the mosque(s) associated with the imam's principal, display a mosque selector if the imam manages multiple mosques, and load the selected mosque's data (prayer times, info, announcements) into the admin forms. Ensure imams can only edit their assigned mosque(s).",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-the-arabic-text-bismillah-ar-rahman-ar-raheem-prominently-at-the-top-of-the-home-page-and-admin-dashboard-in-beautiful-arabic-calligraphy-styling-use-a-large-font-size-centered-alignment-and-a-color-from-the-islamic-theme-green-or-gold-ensure-it-is-visible-on-all-main-views-and-is-non-removable",
+      "title": "Display the Arabic text 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ' (Bismillah ar-Rahman ar-Raheem) prominently at the top of the home page and admin dashboard in beautiful Arabic calligraphy styling. Use a large font size, centered alignment, and a color from the Islamic theme (green or gold). Ensure it is visible on all main views and is non-removable.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-notification-scheduler-hook-to-work-with-the-selected-mosque-fetch-prayer-times-for-the-currently-selected-mosque-not-a-hardcoded-single-mosque-schedule-notifications-10-minutes-before-each-prayer-and-reschedule-when-the-user-switches-mosques-or-when-prayer-times-are-updated",
+      "title": "Update the notification scheduler hook to work with the selected mosque: fetch prayer times for the currently selected mosque (not a hardcoded single mosque), schedule notifications 10 minutes before each prayer, and reschedule when the user switches mosques or when prayer times are updated.",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-one-duplicate-instance-of-bismillah-ar-rahman-ar-raheem-from-the-application-keeping-only-a-single-prominent-display-at-the-top-of-the-home-page-with-beautiful-arabic-calligraphy-styling-large-font-size-centered-alignment-and-green-or-gold-color-from-the-islamic-theme",
+      "title": "Remove one duplicate instance of بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ (Bismillah ar-Rahman ar-Raheem) from the application, keeping only a single prominent display at the top of the home page with beautiful Arabic calligraphy styling, large font size, centered alignment, and green or gold color from the Islamic theme",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-all-manual-latitude-longitude-input-fields-and-fallback-ui-for-regular-users-in-the-frontend-making-gps-location-permission-mandatory-for-using-the-app",
+      "title": "Remove all manual latitude/longitude input fields and fallback UI for regular users in the frontend, making GPS location permission mandatory for using the app",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-an-error-message-and-show-no-mosques-when-users-deny-gps-location-permission-requiring-them-to-enable-location-access-in-browser-settings-to-use-the-app",
+      "title": "Display an error message and show NO mosques when users deny GPS location permission, requiring them to enable location access in browser settings to use the app",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-get-directions-button-for-each-mosque-in-the-mosque-list-that-opens-the-mosque-s-location-in-google-maps-for-turn-by-turn-navigation-using-the-mosque-s-stored-coordinates-to-generate-the-google-maps-url",
+      "title": "Add a 'Get Directions' button for each mosque in the mosque list that opens the mosque's location in Google Maps for turn-by-turn navigation, using the mosque's stored coordinates to generate the Google Maps URL",
+      "reqIds": [
+        "REQ-38"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-multi-language-support-with-a-language-selector-on-the-home-page-allowing-users-to-switch-between-english-urdu-and-telugu-translating-all-user-facing-ui-strings-and-labels-throughout-the-application",
+      "title": "Implement multi-language support with a language selector on the home page allowing users to switch between English, Urdu (اردو), and Telugu (తెలుగు), translating all user-facing UI strings and labels throughout the application",
+      "reqIds": [
+        "REQ-39"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-push-notifications-mandatory-and-non-optional-by-removing-the-enable-disable-toggle-from-settings-ensuring-notifications-are-always-active-and-automatically-scheduled-10-minutes-before-each-prayer-time-for-the-selected-mosque",
+      "title": "Make push notifications mandatory and non-optional by removing the enable/disable toggle from settings, ensuring notifications are always active and automatically scheduled 10 minutes before each prayer time for the selected mosque",
+      "reqIds": [
+        "REQ-40"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-optimize-push-notification-scheduling-to-be-eco-friendly-and-battery-efficient-by-minimizing-background-processes-using-efficient-timer-management-and-consolidating-notification-scheduling-operations",
+      "title": "Optimize push notification scheduling to be eco-friendly and battery-efficient by minimizing background processes, using efficient timer management, and consolidating notification scheduling operations",
+      "reqIds": [
+        "REQ-41"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-14",
+      "summary": "Admin authentication system - imam-only login panel",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Admin panel for imam to update daily Namaz timings (Fajr, Dhuhr, Asr, Maghrib, Isha)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Admin panel to update mosque information (name, address) and imam details",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Public display of daily Namaz timings that updates in real-time when imam changes them",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Display mosque name, address, imam details, and announcements on public side",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Push notifications automatically sent 10 minutes before each prayer time",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "User option to enable/disable push notifications",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "User option to switch between 12-hour and 24-hour time format",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Islamic-themed UI with green/white/blue color scheme",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Implement imam-only authentication system in the backend using Internet Identity, storing a single authorized principal that represents the imam and rejecting all other principals from admin operations",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Create backend data model and CRUD operations for manually-set prayer timings (Fajr, Dhuhr, Asr, Maghrib, Isha) with timestamps, allowing the imam to update daily timings and retrieve current timings for public display",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Create backend data model and CRUD operations for mosque information (name, address, announcements) and imam details (name, bio/description), allowing the imam to update these fields and public users to retrieve them",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Multi-mosque directory system allowing multiple mosques to be managed independently",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Individual imam authentication per mosque with separate admin panels",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Super-admin approval system for new mosques and imams",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-29",
+      "summary": "User location detection with permission handling to find mosques within 5km radius",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Automatic display of nearest mosque by default based on user location",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-31",
+      "summary": "User ability to favorite up to 2 mosques displayed at top of list",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-32",
+      "summary": "Mosque coordinate storage and 5km radius calculation for filtering",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-33",
+      "summary": "Display Bismillah (بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ) prominently at the beginning of the app as mandatory UI element",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-34",
+      "summary": "Redesign the backend data model from single-mosque to multi-mosque architecture: create a Mosque type with fields for id (unique identifier), name, city, address, coordinates (latitude/longitude), prayerTimes (map of prayer names to timestamps), announcements (text array), and imamPrincipal (Internet Identity principal). Store mosques in a stable HashMap keyed by mosque ID.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-35",
+      "summary": "Implement super-admin role in the backend: add a stable var for the super-admin principal, initialize it on first deployment, and create backend methods for super-admin to approve/create new mosques (addMosque), assign imam principals to mosques, and list all pending mosque approvals. Only the super-admin principal can call these methods.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-36",
+      "summary": "Update backend authentication logic to support per-mosque imam authorization: when an imam attempts to update prayer times, mosque info, or announcements, verify that the caller's principal matches the imamPrincipal stored for that specific mosque. Reject unauthorized principals.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-37",
+      "summary": "Create backend query method getMosquesNearby that accepts user coordinates (latitude, longitude) and returns all mosques within a 5km radius. Use the Haversine formula to calculate distances between user location and each mosque's stored coordinates. Return mosque records sorted by distance (nearest first).",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-38",
+      "summary": "Remove duplicate Bismillah display - keep only one instance of بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-39",
+      "summary": "Remove manual latitude/longitude input fields for regular users and make GPS location permission mandatory",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-40",
+      "summary": "Display error message and show NO mosques when users deny GPS location permission",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-41",
+      "summary": "Add 'Get Directions' buttons for each mosque that open Google Maps navigation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-42",
+      "summary": "Add multi-language support with language selector on home page supporting English, Urdu (اردو), and Telugu (తెలుగు)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-43",
+      "summary": "Make push notifications mandatory (cannot be disabled) and optimize for battery efficiency/eco-friendliness",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-47",
+      "summary": "Preserve coordinate input fields in the super-admin interface for adding new mosques, allowing super-admin to manually enter latitude and longitude when creating mosque records",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Five-Time Namaz Scheduler",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

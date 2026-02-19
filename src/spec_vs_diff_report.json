@@ -1,0 +1,52 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-19T19:05:33.409Z",
+  "summary": "The diff implements most requirements: multi-language support (EN/UR/TE) with LanguageContext and translations, Bismillah header component, mandatory GPS with error handling, Google Maps directions buttons, mandatory notifications with optimized scheduler, and RTL support. However, some requirements have partial or missing implementation details.",
+  "missing_requirements": [
+    {
+      "id": "REQ-34",
+      "requirement": "Remove one duplicate instance of Bismillah from the application",
+      "reason": "The diff shows BismillahHeader component created and added to App.tsx home route, but does not provide evidence that a duplicate Bismillah was removed from another location (e.g., admin dashboard). The requirement explicitly states there was a duplicate that needs removal.",
+      "evidence": [
+        "frontend/src/components/BismillahHeader.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "requirement": "User cannot proceed without granting GPS permission",
+      "reason": "While MosqueList.tsx shows GPS error handling and displays an error message when permission is denied, there is no evidence of blocking user navigation or preventing access to other parts of the app without GPS permission. The error UI includes a Retry button but does not enforce mandatory permission before proceeding.",
+      "evidence": [
+        "frontend/src/components/MosqueList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "requirement": "Super-admin panel retains latitude/longitude input fields when adding mosques",
+      "reason": "SuperAdminPanel.tsx content is truncated in the diff summary, and there is no visible evidence showing that coordinate input fields are preserved in the super-admin interface for adding new mosques.",
+      "evidence": [
+        "frontend/src/components/SuperAdminPanel.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.75,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/BismillahHeader.tsx",
+    "frontend/src/components/LanguageSelector.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/MosqueInfo.tsx",
+    "frontend/src/components/MosqueList.tsx",
+    "frontend/src/components/PrayerTimesDisplay.tsx",
+    "frontend/src/components/Settings.tsx",
+    "frontend/src/contexts/LanguageContext.tsx",
+    "frontend/src/hooks/useNotificationScheduler.ts",
+    "frontend/src/index.css",
+    "frontend/src/translations/translations.ts",
+    "project_state.json"
+  ]
+}

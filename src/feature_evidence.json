@@ -1,0 +1,145 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-one-duplicate-instance-of-bismillah-ar-rahman-ar-raheem-from-the-application-keeping-only-a-single-prominent-display-at-the-top-of-the-home-page-with-beautiful-arabic-calligraphy-styling-large-font-size-centered-alignment-and-green-or-gold-color-from-the-islamic-theme",
+      "featureTitle": "Remove one duplicate instance of بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ (Bismillah ar-Rahman ar-Raheem) from the application, keeping only a single prominent display at the top of the home page with beautiful Arabic calligraphy styling, large font size, centered alignment, and green or gold color from the Islamic theme",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/BismillahHeader.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-34"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-all-manual-latitude-longitude-input-fields-and-fallback-ui-for-regular-users-in-the-frontend-making-gps-location-permission-mandatory-for-using-the-app",
+      "featureTitle": "Remove all manual latitude/longitude input fields and fallback UI for regular users in the frontend, making GPS location permission mandatory for using the app",
+      "files": [
+        "frontend/src/components/MosqueList.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-35"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-an-error-message-and-show-no-mosques-when-users-deny-gps-location-permission-requiring-them-to-enable-location-access-in-browser-settings-to-use-the-app",
+      "featureTitle": "Display an error message and show NO mosques when users deny GPS location permission, requiring them to enable location access in browser settings to use the app",
+      "files": [
+        "frontend/src/components/MosqueList.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-36"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-get-directions-button-for-each-mosque-in-the-mosque-list-that-opens-the-mosque-s-location-in-google-maps-for-turn-by-turn-navigation-using-the-mosque-s-stored-coordinates-to-generate-the-google-maps-url",
+      "featureTitle": "Add a 'Get Directions' button for each mosque in the mosque list that opens the mosque's location in Google Maps for turn-by-turn navigation, using the mosque's stored coordinates to generate the Google Maps URL",
+      "files": [
+        "frontend/src/components/MosqueList.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-38"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-multi-language-support-with-a-language-selector-on-the-home-page-allowing-users-to-switch-between-english-urdu-and-telugu-translating-all-user-facing-ui-strings-and-labels-throughout-the-application",
+      "featureTitle": "Implement multi-language support with a language selector on the home page allowing users to switch between English, Urdu (اردو), and Telugu (తెలుగు), translating all user-facing UI strings and labels throughout the application",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/LanguageSelector.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/MosqueInfo.tsx",
+        "frontend/src/components/MosqueList.tsx",
+        "frontend/src/components/PrayerTimesDisplay.tsx",
+        "frontend/src/components/Settings.tsx",
+        "frontend/src/contexts/LanguageContext.tsx",
+        "frontend/src/index.css",
+        "frontend/src/translations/translations.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-39"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-push-notifications-mandatory-and-non-optional-by-removing-the-enable-disable-toggle-from-settings-ensuring-notifications-are-always-active-and-automatically-scheduled-10-minutes-before-each-prayer-time-for-the-selected-mosque",
+      "featureTitle": "Make push notifications mandatory and non-optional by removing the enable/disable toggle from settings, ensuring notifications are always active and automatically scheduled 10 minutes before each prayer time for the selected mosque",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Settings.tsx",
+        "frontend/src/hooks/useNotificationScheduler.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-40"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-optimize-push-notification-scheduling-to-be-eco-friendly-and-battery-efficient-by-minimizing-background-processes-using-efficient-timer-management-and-consolidating-notification-scheduling-operations",
+      "featureTitle": "Optimize push notification scheduling to be eco-friendly and battery-efficient by minimizing background processes, using efficient timer management, and consolidating notification scheduling operations",
+      "files": [
+        "frontend/src/hooks/useNotificationScheduler.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-41"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
